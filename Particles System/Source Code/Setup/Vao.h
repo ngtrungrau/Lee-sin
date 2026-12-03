@@ -14,6 +14,7 @@ private:
 public:
 	Vao();
 	~Vao();
+	unsigned int getCountIbo() const;
 	void Set(VertexBuffer* vbo,IndexBuffer* ibo,const VaoLayout& layout);
 	void Bind()const;
 	void UnBind()const;

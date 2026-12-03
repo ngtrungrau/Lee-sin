@@ -1,5 +1,5 @@
 #pragma once
-#include"glfw3.h"
+#include "glew.h"
 #include<iostream>
 #ifdef DEBUG_MODE
 #define ASSERT(x) if (!x) __debugbreak();
@@ -11,8 +11,8 @@
 
 #else
 #define ASSERT(x) 
-#define glCall(x) 
-#define ERROR_LOG(x);
+#define glCall(x) x
+#define ERROR_LOG(x)
 #endif 
 inline void ClearGLError()
 {

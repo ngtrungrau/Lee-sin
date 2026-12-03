@@ -6,13 +6,13 @@
 #define glCall(x) ClearGLError();\
 					x;\
 				ASSERT(glLogError(#x,__LINE__));
-#define ERROR_LOG(x) std::cout<<x<<'\n';\
+#define ERROR_LOG(x); std::cout<<"ERROR_LOG: "<<x<<'\n';\
 					__debugbreak();
 
 #else
 #define ASSERT(x) 
 #define glCall(x) 
-#define ERROR_LOG(x)
+#define ERROR_LOG(x);
 #endif 
 inline void ClearGLError()
 {

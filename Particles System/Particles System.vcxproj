@@ -141,10 +141,16 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Source Code\Main\Main.cpp" />
+    <ClCompile Include="Source Code\Setup\IndexBuffer.cpp" />
+    <ClCompile Include="Source Code\Setup\Vao.cpp" />
+    <ClCompile Include="Source Code\Setup\VaoLayout.cpp" />
     <ClCompile Include="Source Code\Setup\VertexBuffer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source Code\Setup\Debug.h" />
+    <ClInclude Include="Source Code\Setup\IndexBuffer.h" />
+    <ClInclude Include="Source Code\Setup\Vao.h" />
+    <ClInclude Include="Source Code\Setup\VaoLayout.h" />
     <ClInclude Include="Source Code\Setup\VertexBuffer.h" />
     <ClInclude Include="Source Code\Setup\Vertex.h" />
   </ItemGroup>

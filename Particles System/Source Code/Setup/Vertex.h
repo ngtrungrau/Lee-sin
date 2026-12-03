@@ -20,9 +20,9 @@ struct Vertex
 	union
 	{
 		float uv[2];
-		struct  uv
+		struct  
 		{
-			float x, y;
+			float u, v;
 		};	
 	};
 	float texture_index;

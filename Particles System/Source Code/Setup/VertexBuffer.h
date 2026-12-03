@@ -1,15 +1,15 @@
 #pragma once
 #include<glew.h>
-
+#include<Debug.h>
 class VertexBuffer
 {
 private:
-	float* data;
 	unsigned int m_id;
 	unsigned int size;
 public:
-	VertexBuffer(int size);
+	VertexBuffer(unsigned int size);
 	~VertexBuffer();
-	void Bind();
-	void UnBind();
+	void Bind() const;
+	void UnBind() const;
+	void setData(const void* data, unsigned int size);
 };

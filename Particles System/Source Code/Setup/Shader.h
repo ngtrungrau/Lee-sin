@@ -32,7 +32,7 @@
 		~Shader();
 		int GetUniformLocation(const std::string& name);
 		// --- SET UNIFORMS ---
-		void SetUniform1iv(const std::string& name, int count, const int* values);
+		void SetUniform1iv(const std::string& name, int count,const  int* values);
 		void SetUniform1i(const std::string& name, int value);
 		void SetUniform1f(const std::string& name, float value);
 		void SetUniform3f(const std::string& name, float v0, float v1, float v2);

@@ -19,10 +19,18 @@
 		int location = -1;
 		glCall(location = glGetUniformLocation(m_id, name.c_str()));
 
-		if (location == -1) ERROR_LOG(std::string("Warning: uniform ")+std::string( name) + std::string(" doesn't exist!"));
+		if (location == -1)
+		{
+			ERROR_LOG(std::string("Warning: uniform ") + std::string(name) + std::string(" doesn't exist!"));
+			return 0;
+		}
 		m_UniformLocationCache[name] = location;
 		return location;
 
+	}
+	void Shader::SetUniform1iv(const std::string& name, int count,  const int* values)
+	{
+		glCall(glUniform1iv(GetUniformLocation(name), count,values));
 	}
 	void Shader::SetUniform1i(const std::string& name, int value)
 	{
@@ -104,6 +112,11 @@
 		std::string line;
 		std::stringstream ss[2];
 		ShaderType Type = ShaderType::None;
+		if (stream.fail())
+		{
+			ERROR_LOG(std::string("NOT FOUND Shader: ") + path);
+			return { ss[0].str(),ss[1].str()};
+		}
 		while (std::getline(stream, line))
 		{
 			if (line.find("#shader") != std::string::npos)

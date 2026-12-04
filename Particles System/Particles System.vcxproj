@@ -164,6 +164,9 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     <ClInclude Include="Source Code\Setup\VertexBuffer.h" />
     <ClInclude Include="Source Code\Setup\Vertex.h" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resource\Shader\Default_Shader.shader" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

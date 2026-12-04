@@ -81,4 +81,7 @@
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resource\Shader\Default_Shader.shader" />
+  </ItemGroup>
 </Project>

@@ -11,7 +11,7 @@ Texture::Texture(const std::string& path)
 
 	if (!m_data)
 	{
-		ERROR_LOG(std::string("[Texture Error] Không load được ảnh: ") + path);
+		ERROR_LOG(std::string("[Texture Error] Can't load Texture: ") + path);
 		return;
 	}
 

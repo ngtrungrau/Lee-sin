@@ -23,16 +23,17 @@ void Renderer::Init()
 		offset += 4;
 	}
 	ibo = std::make_unique<IndexBuffer>(indices_arr, MAX_INDICES);
-	vbo = std::make_unique<VertexBuffer>(nullptr, MAX_VERTEX * sizeof(Vertex));
+	vbo = std::make_unique<VertexBuffer>(MAX_VERTEX * sizeof(Vertex));
 	layout.Add(GL_FLOAT, 3);//pos
 	layout.Add(GL_FLOAT, 4);//color
 	layout.Add(GL_FLOAT, 2);//UV
 	layout.Add(GL_FLOAT, 1);// texture
-	vao = std::make_unique<Vao>(vbo.get(), ibo.get(), layout);
+	vao = std::make_unique<Vao>();
+	vao->Set(vbo.get(), ibo.get(), layout);
 
 	// Shader + textures
-	shader = std::make_unique<Shader>("Resource/Shader/Default_Shader.shader");
-	texture = std::make_unique<Texture>("Resource/Texture/Default_Texture.png");
+	shader = std::make_unique<Shader>("Shader/Default_Shader.shader");
+	texture = std::make_unique<Texture>("Texture/Default_Texture.png");
 	texture->Bind(0);
 	SetupTextureSamplers(shader.get());
 
@@ -80,10 +81,15 @@ void Renderer::Shutdown()
 
 void Renderer::SetupTextureSamplers(Shader* s) // set up sampler cho shader
 {
+
 	int samplers[32];
 	for (int i = 0; i < 32; i++) samplers[i] = i;
 	s->Bind();
 	s->SetUniform1iv("u_Textures", 32, samplers);
+
+	Mat4 ortho_project;
+	ortho_project.Ortho(-WIDTH_WINDOW / 2.0f, WIDTH_WINDOW / 2.0f, -HEIGHT_WINDOW / 2.0f, HEIGHT_WINDOW / 2.0f, -1.0f, 1.0f);
+	s->SetUniform4Mat("u_ViewProjection", ortho_project);
 }
 
 float Renderer::TextureSlot(unsigned int texture_id)

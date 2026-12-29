@@ -8,6 +8,7 @@
 #include "Vertex.h"
 #include"VaoLayout.h"
 #include <memory>
+#include "Platform.h"
 class Renderer
 {
 private:

@@ -14,4 +14,5 @@
 #include"Vao.h"
 #include<thread>
 #include<chrono>
+#include"Platform.h"
 bool Initial(GLFWwindow* &window);

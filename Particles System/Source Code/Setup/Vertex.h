@@ -30,4 +30,10 @@ struct Vertex
 		Vec2 uvVec2;
 	};
 	float texture_index;
+	Vertex()
+		: posVec3(0.0f, 0.0f, 0.0f)
+		, colorVec4(0.0f, 0.0f, 0.0f, 0.0f)
+		, uvVec2(0.0f, 0.0f)
+		, texture_index(0.0f)
+	{}
 };

@@ -10,7 +10,7 @@ bool Initial(GLFWwindow*& window)
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    window = glfwCreateWindow(1920, 1080, "MyGl - Particle System", nullptr, nullptr);
+    window = glfwCreateWindow(WIDTH_WINDOW,HEIGHT_WINDOW, "MyGl - Particle System", nullptr, nullptr);
     if (!window)
     {
         glfwTerminate();

@@ -25,4 +25,5 @@ void VertexBuffer::setData(const void* data, unsigned int size)
 {
 	Bind();
 	glCall(glBufferSubData(GL_ARRAY_BUFFER, 0, size, data));
+	UnBind();
 }

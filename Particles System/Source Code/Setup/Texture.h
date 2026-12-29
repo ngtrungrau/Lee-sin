@@ -18,5 +18,5 @@ public:
 
 	inline int GetWidth() const { return m_width; }
 	inline int GetHeight() const { return m_height; }
-	inline unsigned int GetID() const { return m_id; }
+	inline unsigned int GetId() const { return m_id; }
 };

@@ -167,6 +167,9 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
   <ItemGroup>
     <None Include="Resource\Shader\Default_Shader.shader" />
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="Resource\Texture\Default_Texutre.png" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

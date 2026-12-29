@@ -1,4 +1,5 @@
 #pragma once
+#include"Maths.h"
 struct Vertex
 {
 	union 
@@ -8,6 +9,7 @@ struct Vertex
 		{
 			float  x, y, z;
 		};
+		Vec3 posVec3;
 	};
 	union 
 	{
@@ -16,6 +18,7 @@ struct Vertex
 		{
 			float  r, g, b, a;
 		};
+		Vec4 colorVec4;
 	};
 	union
 	{
@@ -24,6 +27,7 @@ struct Vertex
 		{
 			float u, v;
 		};	
+		Vec2 uvVec2;
 	};
 	float texture_index;
 };

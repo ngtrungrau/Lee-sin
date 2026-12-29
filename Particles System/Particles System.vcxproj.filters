@@ -84,4 +84,9 @@
   <ItemGroup>
     <None Include="Resource\Shader\Default_Shader.shader" />
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="Resource\Texture\Default_Texutre.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
 </Project>

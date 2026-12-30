@@ -16,4 +16,5 @@
 #include<chrono>
 #include"Platform.h"
 #include"DeltaTime.h"
+#include"KeyBoard.h"
 bool Initial(GLFWwindow* &window);

@@ -108,7 +108,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>GLEW_STATIC;DEBUG_MODE</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir)\Source Code\Main;$(ProjectDir)\Source Code\Setup;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)\Source Code\Setup;$(ProjectDir)\Source Code\AstroDodge;$(ProjectDir)\Source Code\Main;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -140,7 +140,9 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source Code\AstroDodge\Player.cpp" />
     <ClCompile Include="Source Code\Main\HeaderFile.cpp" />
+    <ClCompile Include="Source Code\Main\KeyBoard.cpp" />
     <ClCompile Include="Source Code\Main\Main.cpp" />
     <ClCompile Include="Source Code\Setup\IndexBuffer.cpp" />
     <ClCompile Include="Source Code\Setup\Maths.cpp" />
@@ -152,6 +154,9 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     <ClCompile Include="Source Code\Setup\VertexBuffer.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source Code\AstroDodge\AstroDodge.h" />
+    <ClInclude Include="Source Code\AstroDodge\Player.h" />
+    <ClInclude Include="Source Code\Main\KeyBoard.h" />
     <ClInclude Include="Source Code\Main\HeaderFile.h" />
     <ClInclude Include="Source Code\Main\Platform.h" />
     <ClInclude Include="Source Code\Setup\Debug.h" />
@@ -171,6 +176,7 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Resource\Texture\Default_Texture.png" />
+    <Image Include="Resource\Texture\Steve.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

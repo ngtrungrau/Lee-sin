@@ -2,6 +2,7 @@
 #include <cmath>
 #include "Debug.h"
 
+#define FLOAT_DISTINGUISH 0.000001f
 class Vec2
 {
 public:
@@ -35,6 +36,7 @@ public:
 	{
 		struct { float x, y, z; };
 		struct { float r, g, b; };
+		struct { Vec2 xy; float z; };
 		float elements[3];
 	};
 
@@ -115,3 +117,7 @@ public:
 
 inline float Lerp(float a, float b, float t) { return a + (b - a) * t; }
 inline Vec4 Lerp(const Vec4& a, const Vec4& b, float t) { return a + (b - a) * t; }
+inline bool FloatEqual(float a, float b)
+{
+	return (abs(a - b) <= FLOAT_DISTINGUISH);
+}

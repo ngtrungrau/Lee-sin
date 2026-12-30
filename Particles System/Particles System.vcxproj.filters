@@ -83,6 +83,9 @@
     <ClInclude Include="Source Code\Main\Platform.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Source Code\Setup\DeltaTime.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resource\Shader\Default_Shader.shader" />

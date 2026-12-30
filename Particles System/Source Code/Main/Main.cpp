@@ -6,14 +6,15 @@ int main()
     Renderer::getInstance().Init();
 
 
-    Mat4 ortho_project;
-    ortho_project.Ortho(-WIDTH_WINDOW / 2.0f, WIDTH_WINDOW / 2.0f, -HEIGHT_WINDOW / 2.0f, HEIGHT_WINDOW / 2.0f, -1.0f, 1.0f);
+   
     while (!glfwWindowShouldClose(window))
     {
+        Renderer::getInstance().Clear();
+
         Renderer::getInstance().DrawQuad({ 0.0f,0.0f,0.0f }, { 30.0f,40.0f }, { 1.0f,1.0f,1.0f,1.0f });
         Renderer::getInstance().EndBatch();
         Renderer::getInstance().Flush();
-
+        std::cout << DeltaTime::getInstance().Value() << '\n';
 
 
 

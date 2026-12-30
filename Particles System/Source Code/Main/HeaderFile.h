@@ -15,4 +15,5 @@
 #include<thread>
 #include<chrono>
 #include"Platform.h"
+#include"DeltaTime.h"
 bool Initial(GLFWwindow* &window);

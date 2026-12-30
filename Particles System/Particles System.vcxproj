@@ -155,6 +155,7 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     <ClInclude Include="Source Code\Main\HeaderFile.h" />
     <ClInclude Include="Source Code\Main\Platform.h" />
     <ClInclude Include="Source Code\Setup\Debug.h" />
+    <ClInclude Include="Source Code\Setup\DeltaTime.h" />
     <ClInclude Include="Source Code\Setup\Maths.h" />
     <ClInclude Include="Source Code\Setup\IndexBuffer.h" />
     <ClInclude Include="Source Code\Setup\Renderer.h" />

@@ -120,13 +120,13 @@ Vec2 KeyBoard::GetMouseDelta() const
 Vec2 KeyBoard::GetMouseDirection(const Vec2& fromPos) const
 {
     Vec2 mouseWorld = GetMouseWorldPos();
-    Vec2 dir = { mouseWorld.x - fromPos.x, mouseWorld.y - fromPos.y };
+    Vec2 moving_dir = { mouseWorld.x - fromPos.x, mouseWorld.y - fromPos.y };
 
-    float length = std::sqrt(dir.x * dir.x + dir.y * dir.y);
+    float length = std::sqrt(moving_dir.x * moving_dir.x + moving_dir.y * moving_dir.y);
     if (length > 0.0001f)
     {
-        dir.x /= length;
-        dir.y /= length;
+        moving_dir.x /= length;
+        moving_dir.y /= length;
     }
-    return dir;
+    return moving_dir;
 }

@@ -140,7 +140,10 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source Code\AstroDodge\Asteroid.cpp" />
+    <ClCompile Include="Source Code\AstroDodge\Entity.cpp" />
     <ClCompile Include="Source Code\AstroDodge\Player.cpp" />
+    <ClCompile Include="Source Code\AstroDodge\SonicWave.cpp" />
     <ClCompile Include="Source Code\Main\HeaderFile.cpp" />
     <ClCompile Include="Source Code\Main\KeyBoard.cpp" />
     <ClCompile Include="Source Code\Main\Main.cpp" />
@@ -154,8 +157,11 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
     <ClCompile Include="Source Code\Setup\VertexBuffer.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source Code\AstroDodge\Asteroid.h" />
     <ClInclude Include="Source Code\AstroDodge\AstroDodge.h" />
+    <ClInclude Include="Source Code\AstroDodge\Entity.h" />
     <ClInclude Include="Source Code\AstroDodge\Player.h" />
+    <ClInclude Include="Source Code\AstroDodge\SonicWave.h" />
     <ClInclude Include="Source Code\Main\KeyBoard.h" />
     <ClInclude Include="Source Code\Main\HeaderFile.h" />
     <ClInclude Include="Source Code\Main\Platform.h" />

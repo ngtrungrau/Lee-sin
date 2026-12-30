@@ -1,44 +1,55 @@
-#include "Player.h"
-#include "Maths.h"
-#include "DeltaTime.h"
-Player::Player(Vec3 pos, Vec2 size, float speed, Vec4 color, unsigned int texId) :
-	pos(pos), size(size), speed(speed), color(color), texId(texId),dir(0.0f,0.0f),isMoving(false) {
+﻿#include "Player.h"
+
+Player::Player(std::string name, Vec3 pos, Vec2 size, float speed, Vec4 color, unsigned int texId)
+    : Entity(name,pos, size, speed, color, texId) // Gọi constructor của lớp cha
+{
 }
 
-void Player::Move(float delta_time)
+void Player::Move()
 {
     KeyBoard& input = KeyBoard::getInstance();
-
-    if (input.IsMouseDown(Mouse::Left))
+    if (input.IsMouseDown(Mouse::Right) && state == PlayerState::Normal)
     {
-        mouse_pos = input.GetMouseWorldPos();
-        Vec2 toTarget = mouse_pos - pos.xy;
-        float dist = toTarget.Length();
+        MoveTo(input.GetMouseWorldPos());
+    }
+}
 
-        if (dist > 0.0001f)
+void Player::skillQ(SonicWave& sonic_wave)
+{
+    KeyBoard& input = KeyBoard::getInstance();
+    if (input.IsKeyDown(Key::Q))
+    {
+        if (!sonic_wave.isActive)
         {
-            dir = toTarget;
+            Vec2 dir = input.GetMouseWorldPos() - pos.xy;
             dir.Normalize();
-            isMoving = true;
+            sonic_wave.isActive = true;
+            sonic_wave.pos = pos;
+            sonic_wave.MoveTo(pos.xy + dir * 700.0f);
         }
     }
+}
 
-    if (isMoving)
+void Player::skillQ2(Asteroid& asteroid)
+{
+    KeyBoard& input = KeyBoard::getInstance();
+    if (input.IsKeyDown(Key::Q) && asteroid.isMarked)
     {
-        Vec2 toTarget = mouse_pos - pos.xy;
-        float dist = toTarget.Length();
-        float step = speed * delta_time;
+        MoveTo(asteroid.pos.xy);
+        state = PlayerState::DashingQ;
+        speed = 1000.0f;
+    }
+}
 
-        if (dist <= step)
-        {
-            pos.x = mouse_pos.x;
-            pos.y = mouse_pos.y;
-            isMoving = false;
-        }
-        else
-        {
-            pos.x += dir.x * step;
-            pos.y += dir.y * step;
-        }
+void Player::skillW()
+{
+}
+
+void Player::UpdateMove(float dt)
+{
+    Entity::UpdateMove(dt);
+    if (!isMoving)
+    {
+        state = PlayerState::Normal;
     }
 }

@@ -40,6 +40,7 @@ void Renderer::Init()
 	// Texture slot
 	texture_slot = 1;
 	for (int i = 0; i < TEXTURE_SLOT; i++) check_texture_id[i] = 0;
+	check_texture_id[0] = texture->GetId();
 }
 void Renderer::BeginBatch()
 {
@@ -58,7 +59,7 @@ void Renderer::EndBatch()
 void Renderer::Flush(Shader* shader) const
 {
 	if (quadCount == 0) return;
-	for (int i = 1; i < texture_slot; i++)
+	for (int i = 0; i < texture_slot; i++)
 	{
 		glCall(glActiveTexture(GL_TEXTURE0 + i));
 		glCall(glBindTexture(GL_TEXTURE_2D,check_texture_id[i]));

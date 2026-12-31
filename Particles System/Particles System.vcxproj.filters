@@ -130,5 +130,14 @@
     <Image Include="Resource\Texture\Steve.png">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="Resource\Texture\Lee_sin.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Resource\Texture\Sonic_wave.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Resource\Texture\Master_yi.png">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>

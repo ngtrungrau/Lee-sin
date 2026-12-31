@@ -182,6 +182,9 @@ glfw3.lib;%(AdditionalDependencies)</AdditionalDependencies>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Resource\Texture\Default_Texture.png" />
+    <Image Include="Resource\Texture\Lee_sin.png" />
+    <Image Include="Resource\Texture\Master_yi.png" />
+    <Image Include="Resource\Texture\Sonic_wave.png" />
     <Image Include="Resource\Texture\Steve.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
